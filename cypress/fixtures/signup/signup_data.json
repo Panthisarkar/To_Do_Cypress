@@ -1,0 +1,69 @@
+{
+  "invalidUsers": [
+    {
+      "name": "TestUser1",
+      "dob": "2030-01-01",
+      "countryCode": " Nep +977",
+      "phone": "123",
+      "email": "invalidEmail",
+      "gender": "male"
+    },
+    {
+      "name": "TestUser2",
+      "dob": "2025-12-31",
+      "countryCode": "Nep +977",
+      "phone": "98abc12345",
+      "email": "user@invalid",
+      "gender": "female"
+    }
+  ],
+  "validUsers": [
+    {
+      "name": "Valid User",
+      "dob": "2000-05-10",
+      "countryCode": "Nep +977",
+      "phone": "9812345678",
+      "email": "validuser@example.com",
+      "gender": "male"
+    }
+  ],
+  "invalidPasswords": [
+    {
+      "password": "abc",
+      "confirmPassword": "abc",
+      "expectedError": "Password must be at least 8 characters"
+    },
+    {
+      "password": "abcdefgh",
+      "confirmPassword": "abcdefgh",
+      "expectedError": "Password must contain a special character"
+    },
+    {
+      "password": "Abcdefgh!",
+      "confirmPassword": "Abcdefgh!",
+      "expectedError": "Password must contain at least one number"
+    },
+    {
+      "password": "abcd1234!",
+      "confirmPassword": "abcd1234!",
+      "expectedError": "Password must contain an Uppercase letter"
+    }
+  ],
+  "mismatchPasswords": [
+    {
+      "password": "Abcd@123",
+      "confirmPassword": "Abcd@124",
+      "expectedError": "Passwords do not match"
+    }
+  ],
+  "validPasswords": [
+    {
+      "password": "Abcd@123",
+      "confirmPassword": "Abcd@123"
+    },
+    {
+      "password": "Hello@2025",
+      "confirmPassword": "Hello@2025"
+    }
+  ]
+}
