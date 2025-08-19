@@ -21,7 +21,7 @@ describe("Signup Page Tests", () => {
     cy.log("--- Signup Tests End ---");
   });
 
-  it("should show required errors when all fields are empty", () => {
+  it("Errors when fields empty", () => {
     cy.get("#username").clear();
     cy.get('input[name="gender"]').each(($el) => {
       cy.wrap($el).should("not.be.checked");
@@ -36,7 +36,7 @@ describe("Signup Page Tests", () => {
     cy.contains("Email is required").should("be.visible");
   });
 
-  it("should allow changing gender", () => {
+  it("Changing gender", () => {
     cy.get("form.container-signup-form").within(() => {
       cy.get('input[name="gender"]').should("have.length", 3);
       cy.get('input[name="gender"][value="male"]').check().should("be.checked");
@@ -49,7 +49,7 @@ describe("Signup Page Tests", () => {
     });
   });
 
-  it("should show errors for invalid phone and email", () => {
+  it("Errors with invalid phone and email", () => {
     testData.invalidUsers.forEach((user) => {
       cy.SignUp(
         user.name,
@@ -89,20 +89,7 @@ describe("Signup Page Tests", () => {
     cy.url().should("include", "/login");
   });
 
-  //   it("should reset signup form after reload", () => {
-  //     const user = testData.validUsers[0];
-  //     cy.SignUp(
-  //       user.name,
-  //       user.dob,
-  //       user.countryCode,
-  //       user.phone,
-  //       user.email,
-  //       user.gender
-  //     );
-  //     cy.reload();
-  //     cy.get("#username").should("have.value", "");
-  //     cy.get("#email").should("have.value", "");
-  //   });
+  
 });
 
 describe("Set Password Page Tests", () => {
