@@ -32,7 +32,7 @@ Cypress.Commands.add("loginByApi", () => {
 
   cy.log("Programmatically logging in via API...");
 
-  // Step 1: Visit the login page to get the CSRF token.
+  //  Visit the login page to get the CSRF token.
   cy.visit("/web/login");
 
   // Get the hidden input field that contains the CSRF token.
@@ -40,7 +40,7 @@ Cypress.Commands.add("loginByApi", () => {
   cy.get('input[name="csrf_token"]').then(($token) => {
     const csrfToken = $token.val();
 
-    // Step 2: Use cy.request() to send the login POST request.
+    //Use cy.request() to send the login POST request.
     cy.request({
       method: "POST",
       url: "/web/login",
@@ -134,3 +134,80 @@ Cypress.Commands.add(
       });
   }
 );
+
+//-------------------------Reading a task---------------------------------//
+Cypress.Commands.add('getListNameValues', (userId) => {
+  return cy.request({
+    method: 'POST',
+    url: '/web/dataset/call_kw/todo.list.category/get_list_name_values',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest',
+    },
+    body: {
+      jsonrpc: '2.0',
+      method: 'call',
+      params: {
+        args: [],
+        kwargs: {
+          context: {
+            lang: 'en_US',
+            tz: 'Europe/Brussels',
+            uid: userId,
+            allowed_company_ids: [1],
+          },
+        },
+      },
+      id: Date.now(),
+    },
+  }).then((resp) => {
+    expect(resp.status).to.eq(200);
+    return resp.body.result; // return raw Odoo response
+  });
+});
+
+
+
+//----------------------------------Updating a task------------------------------------//
+Cypress.Commands.add("updateTask", (taskName, taskId, priority, dateTime) => {
+  return cy.request({
+    method: "POST",
+    url: "/web/dataset/call_kw/todo.task/update_tasks",
+    body: {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        model: "todo.task",
+        method: "update_tasks",
+        args: [taskName, taskId, priority, dateTime],
+        kwargs: {}
+      },
+      id: 608396858
+    }
+  }).then((response) => {
+    expect(response.status).to.eq(200);
+  });
+});
+
+//--------------------------------------------Deleting a task--------------------------//
+it.only("Deleting a task", ()=>{
+  Cypress.Commands.add("deleteOperation", (taskId) => {
+  return cy.request({
+    method: "POST",
+    url: "/web/dataset/call_kw/todo.task/delete_task",
+    body: {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        model: "todo.task",
+        method: "delete_task",
+        args: [taskId],
+        kwargs: {}
+      },
+      id: 782835530
+    }
+  }).then((response) => {
+    expect(response.status).to.eq(200);       
+  });
+});
+})
