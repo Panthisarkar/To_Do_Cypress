@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cypress open",
+    "test:local": "cypress run --config-file cypress.config.local.js",
+    "test:hosted": "cypress run --config-file cypress.config.hosted.js",
+    "open:local": "cypress open --config-file cypress.config.local.js",
+    "open:hosted": "cypress open --config-file cypress.config.hosted.js"
   },
   "keywords": [],
   "author": "",
